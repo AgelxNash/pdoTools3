@@ -3,7 +3,7 @@
 const PKG_NAME = 'pdoTools';
 const PKG_NAME_LOWER = 'pdotools';
 
-const PKG_VERSION = '3.1.0';
+const PKG_VERSION = '3.1.1';
 const PKG_RELEASE = 'pl';
 const PKG_AUTO_INSTALL = false;
 
@@ -47,4 +47,5 @@ const BUILD_PLUGIN_STATIC = false;
 
 $BUILD_RESOLVERS = [
     //'parser',
+    'cache',
 ];
