@@ -13,6 +13,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 - [pdoFetch] `SQL_CALC_FOUND_ROWS` и `FOUND_ROWS()` больше не используются для расчёта total и не появляются в `return=sql`.
 
+## [3.1.1-pl] - 2026-12-07
+
+### Security
+
+- [Fenom] Request accessors ($.get, $.post, $.request, $.cookie, $.server, $.files) encode "{", "}", "[[" and "]]" as HTML entities when `pdotools_fenom_safe_input` is enabled (default), so request data cannot be executed as Fenom or MODX code.
+- [Plugin] When "Use Fenom for pages" is enabled, strip "{" and "}" from GET variables on front-end requests (`pdotools_sanitize_request`, `pdotools_sanitize_skip_keys`).
+- [pdoFetch] Reject subqueries in `select` and `groupby` unless `pdotools_allow_subqueries` is enabled, reject tables of `pdotools_denied_classes`, and do not select sensitive modUser/modUserProfile columns by default.
+
+### Changed
+
+- [Build] Clear compiled Fenom templates on install and upgrade.
+
 ## [3.1.0-pl] - 2026-09-02
 
 ### Added
