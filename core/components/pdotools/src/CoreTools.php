@@ -101,6 +101,7 @@ class CoreTools
         $this->config['useFenomCache'] = $this->modx->getOption('pdotools_fenom_cache', null, false);
         $this->config['useFenomMODX'] = $this->modx->getOption('pdotools_fenom_modx', null, false);
         $this->config['useFenomPHP'] = $this->modx->getOption('pdotools_fenom_php', null, false);
+        $this->config['useFenomSafeInput'] = $this->modx->getOption('pdotools_fenom_safe_input', null, true);
         $this->config['filterPath'] = $this->modx->getOption('pdotools_filter_path', null, true);
 
         // Chunk file extensions
@@ -1071,7 +1072,7 @@ class CoreTools
             return $rows;
         }
         $total = !empty($this->config['totalVar'])
-            ? $this->modx->getPlaceholder($this->config['totalVar'])
+            ? (int) $this->modx->getPlaceholder($this->config['totalVar'])
             : 0;
 
         foreach ($rows as $key => $row) {
